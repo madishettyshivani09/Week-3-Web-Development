@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Styling & JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaeaea;
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 320px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1565c0;
+        }
+
+        #joke {
+            margin-bottom: 10px;
+            display: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Advanced Styling & JavaScript</h2>
+
+
+<div class="card">
+    <img id="slider" src="https://picsum.photos/id/1011/300/180">
+
+    <div class="btn-group">
+        <button onclick="prev()">Previous</button>
+        <button onclick="next()">Next</button>
+    </div>
+</div>
+
+<!-- JOKE CARD -->
+<div class="card">
+    <h3>Random Joke</h3>
+
+    <!-- Joke appears ABOVE button -->
+    <p id="joke"></p>
+
+    <button onclick="getJoke()">Get Joke</button>
+</div>
+
+<script>
+    // Image slider
+    const images = [
+        "https://picsum.photos/id/1015/600/400",
+"https://picsum.photos/id/1016/600/400",
+"https://picsum.photos/id/1018/600/400"
+    ];
+
+    let i = 0;
+
+    function next() {
+        i = (i + 1) % images.length;
+        document.getElementById("slider").src = images[i];
+    }
+
+    function prev() {
+        i = (i - 1 + images.length) % images.length;
+        document.getElementById("slider").src = images[i];
+    }
+
+    // Joke function
+    function getJoke() {
+        document.getElementById("joke").innerText =
+            "What do you call a singing Laptop? – A Dell 🎶😂";
+        document.getElementById("joke").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
